@@ -51,7 +51,7 @@
    "tecla": "Enter"
   },
   {
-   "esperar": 300
+   "esperar": 700
   },
   {
    "conferir": {
@@ -65,7 +65,7 @@
    "tecla": "Enter"
   },
   {
-   "esperar": 300
+   "esperar": 700
   },
   {
    "conferir": {
@@ -125,7 +125,7 @@
    "tecla": "Tab"
   },
   {
-   "esperar": 300
+   "esperar": 700
   },
   {
    "conferir": {
@@ -217,7 +217,7 @@
    "tecla": "Tab"
   },
   {
-   "esperar": 300
+   "esperar": 700
   },
   {
    "conferir": {

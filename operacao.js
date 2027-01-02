@@ -292,12 +292,13 @@ function editarFora(id) {
   // o que a pessoa digitou por último; o outro campo é calculado. Item já lançado: vale o que foi guardado ou, nos antigos, as unidades quando não são caixas × un/cx (F-351, 26/12)
   let dono = a.dono || (a.cx !== '' && !(numQ(a.un) > 0 && Number(a.cx) * numV(a.uncx) !== numQ(a.un)) ? 'cx' : 'un');
   const quebra = /^[\d.,]+ unidades? d(ão|á) /;
-  const conta = de => { const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value);
+  const conta = de => { if (!$('fUc')) return;   // Esc no campo: a janela já fechou (F-622)
+    const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value);
     if (quebra.test($('fMsg').textContent)) $('fMsg').textContent = '';   // a conta de antes não vale mais (F-365)
     if (!(uc > 0)) return;   // sem Un. por caixa não há o que calcular: o outro campo fica como está (F-350, 26/12)
     if (de === 'un') { $('fCx').value = un > 0 ? Math.ceil(un / uc) : ''; if (un > 0 && !Number.isInteger(un / uc)) $('fMsg').textContent = nf(un) + (un === 1 ? ' unidade dá ' : ' unidades dão ') + nf(un / uc, 2) + ' caixas: ficam ' + Math.ceil(un / uc) + (Math.ceil(un / uc) === 1 ? ' caixa.' : ' caixas.'); return; }
     $('fUn').value = cx > 0 ? cx * uc : ''; };   // apagou as caixas: as unidades calculadas saem junto (F-364)
-  $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if (acharProduto($('fPr').value)) prenche(); });
+  $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if ($('fPr') && acharProduto($('fPr').value)) prenche(); });
   $('fCx').addEventListener('input', () => { dono = 'cx'; conta('cx'); }); $('fUn').addEventListener('input', () => { dono = 'un'; conta('un'); }); $('fUc').addEventListener('input', () => conta(dono));
   enterGrava();
   setTimeout(() => (a.loja ? $('fPr') : $('fLj')).focus(), 30);

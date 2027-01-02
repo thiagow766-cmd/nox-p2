@@ -71,7 +71,7 @@
    "nome": "célula do Separador da loja 1 aberta"
   },
   {
-   "esperar": 250
+   "esperar": 700
   },
   {
    "focar": "#pnR [data-r='sep']"
@@ -158,7 +158,7 @@
    "ir": "#separacao"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "#foraAdd"
@@ -302,7 +302,7 @@
    "ir": "#divergencias"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "#dvNova"

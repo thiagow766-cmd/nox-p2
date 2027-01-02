@@ -49,7 +49,7 @@
    "tecla": "Control+z"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "conferir": {
@@ -112,7 +112,7 @@
    "tecla": "A"
   },
   {
-   "esperar": 300
+   "esperar": 700
   },
   {
    "conferir": {
@@ -155,7 +155,7 @@
    "tecla": "Escape"
   },
   {
-   "esperar": 250
+   "esperar": 700
   },
   {
    "anotar": "tara antiga, sem marca: a tecla não soma por cima"

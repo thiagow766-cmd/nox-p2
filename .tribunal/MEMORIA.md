@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 22:30 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 decisão(ões), 957 teste(s) salvos
+Atualizada em 01/01/2027, 22:36 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 decisão(ões), 958 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
 - **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
-## Corrigidos aguardando re-teste (154)
+## Corrigidos aguardando re-teste (155)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -167,6 +167,7 @@ Atualizada em 01/01/2027, 22:30 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
+| F-622 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript | corrigido | - |
 
 ## A validar pelo Juiz (5)
 
@@ -178,7 +179,7 @@ Atualizada em 01/01/2027, 22:30 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 
-## Abertos (20)
+## Abertos (19)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -201,7 +202,6 @@ Atualizada em 01/01/2027, 22:30 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
 | F-621 | baixa | Expedição | acréscimo para ficar mais eficiente | Número acima do pedido, ainda não confirmado, some sem aviso quando a tela trava ou recarrega | aberto | - |
-| F-622 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript | aberto | - |
 
 ## Verificados (corrigidos e re-testados) (426)
 
@@ -1717,6 +1717,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-955 | Separação das lojas | Juiz: clicar fora das três perguntas novas vale como Cancelar | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-clique-fora-vale-como-cancelar.json |
 | T-956 | Empilhador | Juiz: as outras janelas continuam iguais com Esc e clique fora | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-outras-janelas-iguais-com-esc-e-clique-fora.json |
 | T-957 | Segurança e login | Juiz: login com nome igual ao da equipe marcado como ninguém | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-login-com-nome-igual-marcado-ninguem.json |
+| T-958 | - | Item fora da pré: Esc com o cursor no campo que acabou de ser digitado | passou | - | - | .tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json |
 
 ## Teclado por tela (nota 0 a 5)
 

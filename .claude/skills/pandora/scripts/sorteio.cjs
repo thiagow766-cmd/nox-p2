@@ -45,7 +45,7 @@ function instalar(tela) {
 /* ---------------- o que se digita em cada tipo de campo: [texto, valor que tem de ficar] ou [texto, RECUSA] ---------------- */
 const RECUSA = { recusa: true };
 const VALORES = {
-  H: r => [['98,5', 98.5], ['250', 250], ['100+20,5', 120.5], [String(60 + r(900)), 0], ['', null], ['abc', RECUSA], ['0', RECUSA]],
+  H: r => [['98,5', 98.5], ['250', 250], ['100+20,5', 120.5], [String(60 + r(900)), 0], ['', null], ['xyz', RECUSA], ['0', RECUSA]],
   I: r => [[String(1 + r(60)), 0], ['12', 12], ['', null], ['2,5', RECUSA], ['x', RECUSA]],
   J: () => [['1,2', 1.2], ['0,9', 0.9], ['', null], ['x', RECUSA]], K: r => [[String(1 + r(20)), 0], ['', null], ['-3', RECUSA]], L: () => [['0,05', 0.05], ['0,012', 0.012], ['', null], ['x', RECUSA]],
   pal: r => [[String(1 + r(30)), 0], ['7', 7], ['', null], ['1,5', RECUSA], ['abc', RECUSA]],

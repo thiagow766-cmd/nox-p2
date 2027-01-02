@@ -1,0 +1,165 @@
+{
+ "nome": "Item fora da pré: Esc com o cursor no campo que acabou de ser digitado",
+ "objetivo": "F-622: sair com Esc de Caixas, Unidades ou Produto não dá erro de JavaScript e não grava nada",
+ "tela": "#separacao",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUn'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  }
+ ]
+}

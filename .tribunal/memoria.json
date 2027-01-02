@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T01:30:06.592Z",
+ "atualizado": "2027-01-02T01:36:51.648Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -31848,11 +31848,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": null,
    "criado": "2027-01-02T01:30:05.635Z",
-   "atualizado": "2027-01-02T01:30:05.720Z",
+   "atualizado": "2027-01-02T01:36:51.569Z",
    "historico": [
     {
      "quando": "2027-01-02T01:30:05.635Z",
@@ -31867,6 +31867,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "v0.29.47 (436d460): reproduzido 1 de 1 nas duas versões. Sem efeito para quem usa."
+    },
+    {
+     "quando": "2027-01-02T01:36:51.569Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47: a conta das caixas não roda mais com a janela fechada. Cenário fora-da-pre-esc-no-campo: 3 erros na v0.29.46, nenhum agora"
     }
    ],
    "detalhe": "Separação, Item fora da pré, digitar 4 em Caixas e apertar Esc. A janela fecha certo, mas a conta das caixas roda com a janela já fechada.",
@@ -81385,6 +81393,29 @@
     "obs": "v0.29.47 (436d460): 1 de 1, com 4 PCs; falha na 365e5b6, que não tem a opção. A escolha é feita pelo teclado."
    },
    "atualizado": "2027-01-02T01:30:06.591Z"
+  },
+  {
+   "id": "T-958",
+   "nome": "Item fora da pré: Esc com o cursor no campo que acabou de ser digitado",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json",
+   "criado": "2027-01-02T01:36:51.647Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:36:51.647Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "F-622; na v0.29.46 falha com 3 erros de JavaScript"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "F-622; na v0.29.46 falha com 3 erros de JavaScript"
+   },
+   "atualizado": "2027-01-02T01:36:51.647Z"
   }
  ],
  "teclado": {

@@ -15,14 +15,14 @@
    "ir": "#empilhador"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "js": "S.desceu={'1120924':'RAMIRO'};empAnotar('1120924');S.desceuMais={'1120924':[{id:'rj',n:'IRIS',p:2}]};mudou();desenhar()",
    "nome": "RAMIRO desceu; IRIS tem 2 pallets"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "[data-dmx='1120924|0']"
@@ -42,7 +42,7 @@
    "tecla": "Escape"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "mostrar": "'linha '+JSON.stringify(S.desceuMais['1120924'])+' foco '+JSON.stringify(document.activeElement.dataset)"
@@ -76,7 +76,7 @@
    "nome": "clica no fundo escuro, fora da janela"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "mostrar": "'linha '+JSON.stringify(S.desceuMais['1120924'])+' foco '+JSON.stringify(document.activeElement.dataset)"
@@ -110,7 +110,7 @@
    "ir": "#divergencias"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "#dvNova"
@@ -165,7 +165,7 @@
    "ir": "#divergencias"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "#dvNova"
@@ -232,7 +232,7 @@
    "ir": "#separacao"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "focar": "#foraAdd"

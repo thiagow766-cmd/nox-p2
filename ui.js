@@ -241,8 +241,8 @@ function focoSeguro(botoes) {
   const L = botoes || []; if (!L[0] || L[0][1] !== 'dng') return 0;
   const k = L.findIndex(b => !b[2]); return k >= 0 ? k : L.length - 1;
 }
-/** Pergunta em que Esc (ou clicar fora) vale como o botão Cancelar, com tudo o que ele devolve: o número de antes, o texto digitado (F-529 e F-620, 02/01). Chamar logo depois de abrir a janela. */
-function escCancela() { const L = [...$('mbox').querySelectorAll('[data-mb]')], b = L.find(x => x.textContent === 'Cancelar'); if (b) $('modal').dataset.esc = b.dataset.mb; }
+/** Pergunta em que Esc (ou clicar fora) vale como o botão Cancelar, com tudo o que ele devolve: o número de antes, o texto digitado (F-529 e F-620, 02/01). Enter apertado duas vezes não responde a pergunta sem a pessoa ver. Chamar logo depois de abrir a janela. */
+function escCancela() { const L = [...$('mbox').querySelectorAll('[data-mb]')], b = L.find(x => x.textContent === 'Cancelar'); if (b) $('modal').dataset.esc = b.dataset.mb; janelaCalma(); }
 /** Esc ou clique fora: aperta o Cancelar quando a janela pediu; nas outras, só fecha. */
 function janelaDesiste() { const k = $('modal').dataset.esc, b = k !== undefined && $('mbox').querySelector('[data-mb="' + k + '"]'); if (b) b.click(); else fecharJanela(); }
 function fecharJanela() {
@@ -250,7 +250,7 @@ function fecharJanela() {
   const v = janelaVolta; janelaVolta = null; if (!v || !$('modal').hidden) return;
   devolverCursor(v);   // se quem fechou já pôs o cursor em outro lugar, ele fica lá
 }
-/** Janela que abre sozinha depois de uma senha: por meio segundo o Enter que sobrou não aperta nada (F-375 e F-377, 26/12). */
+/** Janela que abre sozinha depois de uma senha, ou pergunta depois de um Enter: por meio segundo o Enter que sobrou não aperta nada (F-375 e F-377, 26/12). */
 let _calmaAte = 0;
 function janelaCalma() { _calmaAte = Date.now() + 600; }
 document.addEventListener('keydown', e => { if (e.key !== 'Enter') _calmaAte = 0;   // andou com o Tab ou apertou outra tecla: o próximo Enter é de propósito

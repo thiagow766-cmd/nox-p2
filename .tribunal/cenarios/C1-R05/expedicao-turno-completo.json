@@ -52,6 +52,23 @@
    "digitar": "1:12 2:15 3:8"
   },
   {
+   "tecla": "Enter"
+  },
+  {
+   "anotar": "v0.29.47 (F-529): passa do que a loja pediu, o app pergunta antes; aqui a pessoa confirma"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
    "tecla": "Enter",
    "espera": {
     "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KLEBER 12' && ((M.exp.dias[S.turno].L['3']||{}).sep||'')==='KLEBER 8'"
@@ -89,6 +106,9 @@
   },
   {
    "digitar": "1:12"
+  },
+  {
+   "anotar": "juntos (vírgula): os dois dividem os mesmos 12 itens, que cabem nos da loja 1; o app não pergunta"
   },
   {
    "tecla": "Enter",
@@ -131,6 +151,23 @@
   },
   {
    "digitar": "1:3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "anotar": "v0.29.47 (F-529): passa do que a loja pediu, o app pergunta antes; aqui a pessoa confirma"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
   },
   {
    "tecla": "Enter",

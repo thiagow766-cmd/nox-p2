@@ -15,7 +15,7 @@
    "nome": "RAMIRO desceu o produto"
   },
   {
-   "esperar": 400
+   "esperar": 700
   },
   {
    "mostrar": "'tem '+divisaoDesceu(empItem('1120924')).tot"
@@ -46,7 +46,7 @@
    "tecla": "Enter"
   },
   {
-   "esperar": 350
+   "esperar": 700
   },
   {
    "conferir": {
