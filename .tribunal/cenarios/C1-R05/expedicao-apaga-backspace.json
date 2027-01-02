@@ -57,6 +57,23 @@
    "tecla": "Enter"
   },
   {
+   "anotar": "v0.29.47 (F-529): passa do que a loja pediu, o app pergunta antes; aqui a pessoa confirma"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
    "esperar": 700
   },
   {

@@ -29,6 +29,18 @@
    "faz": "assentar"
   },
   {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 14,
+   "loja": 2,
+   "valor": "RAMIRO",
+   "nota": "desde a v0.29.47, dois nomes acrescentados numa loja vazia ficam os dois (F-532); a disputa nasce quando os dois trocam quem já estava lá"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
    "pc": "casa",
    "faz": "conferir",
    "js": "(async()=>{while(NUV.anda)await NUV.anda;clearTimeout(NUV.t);NUV.anda=new Promise(()=>{});return true})()",

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T01:36:51.648Z",
+ "atualizado": "2027-01-02T02:27:36.757Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -31882,6 +31882,43 @@
    "obtido": "Cannot read properties of null (reading 'value') em conta(), operacao.js. Nada é gravado e a pessoa não vê nada.",
    "evidencia": "1 de 1 na v0.29.46 e na v0.29.47: já existia.",
    "sugestao": "Em conta(), sair se $('fUc') não existe. Não testado."
+  },
+  {
+   "id": "F-623",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Vários PCs: a data em que a regra por item começou podia andar para a frente sozinha, e os dias do meio voltavam para a regra antiga",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": null,
+   "criado": "2027-01-02T02:27:36.374Z",
+   "atualizado": "2027-01-02T02:27:36.591Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T02:27:36.374Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T02:27:36.498Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "claude",
+     "rodada": null,
+     "nota": "reproduzido com dois PCs na v0.29.46"
+    },
+    {
+     "quando": "2027-01-02T02:27:36.591Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47: jtRegraDesde (juntar.js). A data nunca some; só muda por mudança feita na tela (pontosCfgHist); entre duas marcadas sozinhas vale a mais antiga; lado sem mudança escrita não tira valor do outro"
+    }
+   ],
+   "detalhe": "Publicado na v0.29.46. O app antigo grava o cadastro sem a data da regra; quando esse mesmo PC atualiza, ptsIniciar marca a de hoje e os outros aceitam como mudança de pessoa. Os valores mudados da regra (cfg) somem pelo mesmo caminho. Apareceu por acaso em pessoa-volta-da-folga-3 (regra de 15/12 virou 21/12 nos três PCs). Prova: v0.29.47/regra-dos-pontos-data-marcada-sozinha falha na v0.29.46."
   }
  ],
  "decisoes": [
@@ -81416,6 +81453,52 @@
     "obs": "F-622; na v0.29.46 falha com 3 erros de JavaScript"
    },
    "atualizado": "2027-01-02T01:36:51.647Z"
+  },
+  {
+   "id": "T-959",
+   "nome": "A data em que a regra por item começou só muda quando uma pessoa muda",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/regra-dos-pontos-data-marcada-sozinha.json",
+   "criado": "2027-01-02T02:27:36.678Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T02:27:36.678Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "F-623; falha na v0.29.46. Mudança feita na tela continua valendo nos dois PCs"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "F-623; falha na v0.29.46. Mudança feita na tela continua valendo nos dois PCs"
+   },
+   "atualizado": "2027-01-02T02:27:36.678Z"
+  },
+  {
+   "id": "T-960",
+   "nome": "PC que estava desligado no app velho atualiza dias depois: a data da regra não muda",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/regra-dos-pontos-nao-muda-de-data.json",
+   "criado": "2027-01-02T02:27:36.757Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T02:27:36.757Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "F-623, caminho natural; rodar com --velha v0.29.45.2. Passa também na v0.29.46, que se recupera neste caminho"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "F-623, caminho natural; rodar com --velha v0.29.45.2. Passa também na v0.29.46, que se recupera neste caminho"
+   },
+   "atualizado": "2027-01-02T02:27:36.757Z"
   }
  ],
  "teclado": {

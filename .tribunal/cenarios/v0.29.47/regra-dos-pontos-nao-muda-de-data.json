@@ -1,0 +1,233 @@
+{
+ "nome": "PC que estava desligado no app velho atualiza dias depois: a data em que a regra por item começou não muda",
+ "objetivo": "F-623: a data marcada sozinha por um PC atrasado não passa por cima da que já valia; os dias do meio continuam na regra por item",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='NEUSA');acUsuario(u);u.ajuste.triagem=2;salvarJa();return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "este PC fica desligado, ainda no app velho"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem||{}).desde;if(v!=='2026-12-15')throw new Error('REGRA COMEÇA EM '+v);return true})()",
+   "nota": "a regra por item começa no turno 15"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 16,
+   "loja": 2,
+   "valor": "KLEBER 16"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 17
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 2,
+   "valor": "KLEBER 17"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "fechar",
+   "nota": "o PC da sala desliga"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "exp",
+   "faz": "rede",
+   "atraso": 4000
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{$('novodia').click();if($('modal').hidden)throw new Error('não abriu a janela: '+$('toast').textContent);return true})()",
+   "nota": "clica em Novo dia"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const b=[...$('mbox').querySelectorAll('.mbtn button')].find(x=>/novo dia/i.test(x.textContent));b.click();return true})()",
+   "nota": "OK sem ler"
+  },
+  {
+   "pc": "exp",
+   "faz": "pedido",
+   "dia": 18,
+   "nota": "importa o pedido do dia no app velho"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 18,
+   "loja": 10,
+   "valor": "ROGERIO",
+   "campo": "cTot",
+   "nota": "lança antes de a nuvem responder: o app velho grava o cadastro dele por cima"
+  },
+  {
+   "pc": "exp",
+   "faz": "rede",
+   "atraso": 0,
+   "normal": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 7000
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp",
+   "nota": "agora atualiza: não acha a data da regra e marca a de hoje"
+  },
+  {
+   "faz": "esperar",
+   "ms": 7000
+  },
+  {
+   "pc": "sala",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem||{}).desde;if(v!=='2026-12-15')throw new Error('REGRA COMEÇA EM '+v);return true})()"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem||{}).desde;if(v!=='2026-12-15')throw new Error('REGRA COMEÇA EM '+v);return true})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

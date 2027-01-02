@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 22:36 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 decisão(ões), 958 teste(s) salvos
+Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 decisão(ões), 960 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
 - **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
-## Corrigidos aguardando re-teste (155)
+## Corrigidos aguardando re-teste (156)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,7 @@ Atualizada em 01/01/2027, 22:36 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
+| F-623 | alta | Sistema de pontuação | não funciona como deveria | Vários PCs: a data em que a regra por item começou podia andar para a frente sozinha, e os dias do meio voltavam para a regra antiga | corrigido | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -1718,6 +1719,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-956 | Empilhador | Juiz: as outras janelas continuam iguais com Esc e clique fora | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-outras-janelas-iguais-com-esc-e-clique-fora.json |
 | T-957 | Segurança e login | Juiz: login com nome igual ao da equipe marcado como ninguém | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-login-com-nome-igual-marcado-ninguem.json |
 | T-958 | - | Item fora da pré: Esc com o cursor no campo que acabou de ser digitado | passou | - | - | .tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json |
+| T-959 | - | A data em que a regra por item começou só muda quando uma pessoa muda | passou | - | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-data-marcada-sozinha.json |
+| T-960 | - | PC que estava desligado no app velho atualiza dias depois: a data da regra não muda | passou | - | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-nao-muda-de-data.json |
 
 ## Teclado por tela (nota 0 a 5)
 
