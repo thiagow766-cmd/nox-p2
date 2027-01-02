@@ -195,7 +195,22 @@ const empUn = x => x.chave ? (n_(x.cx) ? 'cx' : 'un') : x.tipo === 'unidade' ? '
 const empNomes = x => { const k = x.chave || x.cod; return [...new Set(nomesSep((S.desceu || {})[k]).concat(desceuMais(k).map(r => normE(r.n))))].join(', '); };
 /** Quanto tinha descido, se o pedido aumentou depois (0 = está certo). */
 const empFalta = x => { const q = (S.desceuQ || {})[x.chave || x.cod]; return typeof q === 'number' && q > 0 && empQtd(x) > q + 1e-6 && empNomes(x) ? q : 0; };
-function empAnotar(k) { const x = empItem(k); S.desceuQ = S.desceuQ || {}; if (x && empNomes(x)) S.desceuQ[k] = empQtd(x); else delete S.desceuQ[k]; }
+/** O produto como era antes de saírem lojas (Separação, Pesagem): a mesma conta, com todas as lojas do pedido. null = não saiu nenhuma. */
+function empCheio(x) {
+  const i = x.chave ? null : itens(true).find(y => y.cod === codBase(x.cod)); if (!i || !Object.keys(i.lojasExcl || {}).length) return null;
+  const c = Object.assign({}, i, { lojas: i.todas, nLojas: Object.keys(i.todas).length, lojasExcl: {}, total: Object.values(i.todas).reduce((a, b) => a + b, 0), _descPor: undefined }); c.calc = calc(c);
+  return partesDe(c).find(p => p.cod === x.cod) || null;
+}
+/** Dono, 01/01/2027 (F-531): a loja que sai depois não tira os pallets de quem já desceu. { q: quanto desceu, pal: em pallets }, ou null quando vale o que está na tela.
+    Nunca passa do que o produto tinha com todas as lojas: número que foi corrigido para menos não vira pallet. */
+function empAntes(x) {
+  const q = (S.desceuQ || {})[x.chave || x.cod], agora = x.saiu ? 0 : empQtd(x); if (!(typeof q === 'number' && q > agora + 1e-6) || !empNomes(x)) return null;
+  const c = empCheio(x), tot = c ? empQtd(c) : 0, v = Math.min(q, tot); if (!(v > agora + 1e-6)) return null;
+  return { q: v, pal: c.calc.P && c.calc.cx > 0 ? c.calc.cx / c.calc.P * v / tot : 0 };
+}
+/** Produtos que já tinham descido e perderam todas as lojas: não aparecem mais no Empilhador, mas contam para quem desceu. */
+const empSairam = () => itens(true).filter(i => !i.nLojas && Object.keys(i.lojasExcl || {}).length && (i.tipo === 'unidade' || i.tipo === 'peso')).flatMap(i => [i.cod, i.cod + F2_SUF]).map(c => ({ cod: c, saiu: true })).filter(empAntes);
+function empAnotar(k) { const x = empItem(k), a = x && empAntes(x); S.desceuQ = S.desceuQ || {}; if (x && empNomes(x)) S.desceuQ[k] = a ? a.q : empQtd(x); else delete S.desceuQ[k]; }
 const empOk = x => !!empNomes(x) && !empFalta(x);
 /** Produtos do Empilhador com quem desceu anotado, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
 function empConta() { const L = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length, mais: L.filter(empFalta).length }; }

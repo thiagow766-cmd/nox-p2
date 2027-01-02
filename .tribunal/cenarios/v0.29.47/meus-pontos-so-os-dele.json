@@ -1,0 +1,233 @@
+{
+ "nome": "Meus pontos: o separador vê só os dele; o administrador liga o login ao nome da equipe",
+ "objetivo": "D-058: RAMIRO entra e vê só as próprias linhas, sem nome nem número dos outros; não muda nada; login com outro nome só vê depois que o administrador liga",
+ "inicio": "2027-01-05T20:00:00-03:00",
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "SEVERO"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "atual"
+  },
+  "doca": {
+   "versao": "atual"
+  },
+  "fone": {
+   "versao": "atual",
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "RAMIRO",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "DOCA 2",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.colab={'1':'RAMIRO, IRIS','2':'IRIS','3':'RAMIRO'};dec('684563').ns=['3'];marcarQuem('ns|684563|3',true,'f');mudou();desenhar();return true})()",
+   "nota": "loja 1 dos dois, 2 da IRIS, 3 do RAMIRO com um item que faltou"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "RAMIRO"
+  },
+  {
+   "pc": "fone",
+   "faz": "entrarPelaNuvem",
+   "quem": "DOCA 2"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&/RAMIRO/.test($('v-meuspontos').textContent)&&!/IRIS|CHEFE|SEVERO/.test($('v-meuspontos').innerHTML)||$('v-meuspontos').innerHTML.slice(0,600));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "só ele na tela"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!$('mpSel').disabled&&!document.querySelector('[data-mpk=\"dia\"]').disabled&&!$('mpQuem')&&!document.querySelector('#v-meuspontos [data-ver]').disabled);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "período e detalhe livres, sem escolher outra pessoa"
+  },
+  {
+   "pc": "doca",
+   "faz": "foto",
+   "nome": "meus-pontos"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "#v-meuspontos [data-ver]"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!$('modal').hidden&&/Loja 1/.test($('mbox').textContent)&&/Loja 3/.test($('mbox').textContent)&&!/IRIS|CHEFE|marcado por/.test($('mbox').innerHTML)||$('mbox').textContent.slice(0,600));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "detalhe sem nome de ninguém"
+  },
+  {
+   "pc": "doca",
+   "faz": "foto",
+   "nome": "de-onde-vem"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const R=pontosPeriodo([S.turno]).L.find(p=>p.nome==='RAMIRO'),t=$('mbox')&&$('v-meuspontos').querySelector('.kpis').textContent;return t.includes(fPt(R.pontos))||t+' x '+R.pontos})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o total da tela é o mesmo da conta do administrador"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "colaboradores"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual!=='colaboradores'||telaAtual);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "não abre o relatório dos outros"
+  },
+  {
+   "pc": "fone",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(()=>{const v=(/ainda não está ligado/.test($('v-meuspontos').textContent)&&!/RAMIRO|IRIS/.test($('v-meuspontos').innerHTML)||$('v-meuspontos').textContent);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "login sem nome na equipe não vê ninguém"
+  },
+  {
+   "pc": "fone",
+   "faz": "foto",
+   "nome": "fone-sem-ligacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "pessoas"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='DOCA 2'),s=document.querySelector('[data-seq=\"'+u.id+'\"]');s.value='IRIS';s.dispatchEvent(new Event('change',{bubbles:true}));return u.eq==='IRIS'})()",
+   "nota": "o administrador liga DOCA 2 à IRIS"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{desenhar();return /IRIS/.test($('v-meuspontos').textContent)&&!/RAMIRO|SEVERO/.test($('v-meuspontos').innerHTML)||$('v-meuspontos').textContent.slice(0,300)})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "agora vê os da IRIS"
+  },
+  {
+   "pc": "fone",
+   "faz": "foto",
+   "nome": "fone-ligado"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!!$('mpQuem')&&$('mpQuem').options.length>=3);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o administrador escolhe de quem ver"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "admin"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

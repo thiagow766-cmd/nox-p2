@@ -303,13 +303,30 @@
     M.contagem = { [d]: { lojas: { '1': { pal: 5, conf: 'BRUNO' } }, viagens: [], fech: [{ nome: 'CARLOS', reb: 4, cont: 2, pux: 5 }] } }; M.contagem[v] = JSON.parse(JSON.stringify(M.contagem[d]));
     M.ptsItem = { desde: d }; M.div = [];
     try { const P = (x, o) => { const R = pontosPeriodo([x], o || { semBonus: true }).L; return n => (R.find(p => p.nome === n) || {}).pontos || 0; }, a = P(d), b = P(v);
-      // DIEGO: 8 + 2 (metade dos 4 juntos) itens + 1 que faltou no estoque = 1,1 · pallets 5×8/10 + 4/2 = 6 → 0,6
+      // DIEGO: 8 + 2 (metade dos 4 juntos) itens + 1 que faltou no estoque = 1,1 · pallets 5×9/11 + 4/2 = 6,09 → 0,61: o item que faltou conta também na parte dos pallets (F-531, 01/01)
       const novo = [a('DIEGO'), a('EDUARDO'), a('FABIO'), a('OTAVIO'), a('BRUNO'), a('ANDRE'), a('CARLOS')], velho = [b('DIEGO'), b('OTAVIO'), b('BRUNO'), b('ANDRE'), b('CARLOS')];
       M.div = [{ id: 'tn', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d, sep: 'DIEGO' }]; const c = P(d), desc = [c('BRUNO'), c('DIEGO')];
       M.div = []; const meta = P(d, {})('ANDRE') - a('ANDRE'); M.ptsItem.cfg = { itSep: 0.2 }; const caro = P(d)('FABIO');
-      return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.7, 0.4, 0.3, 0.95, 0.5, 0.4, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.4], 0.3, 0.5]); }
+      return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.71, 0.4, 0.29, 0.95, 0.5, 0.4, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.41], 0.3, 0.49]); }
     finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); }
   });
+  await caso('Pontos (v0.29.47): conferente de unidades ganha pela loja toda, item justo não tira pallet, e Meus pontos sai sem o nome dos outros', () => {
+    const d = '2027-01-05', div0 = M.div, ct0 = M.contagem, g0 = M.ptsItem; M.contagem = {}; M.div = []; M.ptsItem = { desde: d }; expM().dias[d] = {
+      L: { '1': { sep: 'DIEGO 4', cUni: 'BRUNO' }, '2': { sep: 'DIEGO 3 + EDUARDO 5' }, '3': { sep: 'DIEGO 9' } }, auto: { '2': { sep: 'DIEGO 3 + EDUARDO 5' } },
+      pts: { pal: { '2': 9 }, it: { '1': [10, 2], '2': [8, 0] }, ns: { '2|a': { l: '2', p: 'QUEIJO', m: 'f', q: 'DIEGO', por: 'GISELE' } } } };
+    try { const q = x => Math.round(x * 100) / 100, R = pontosPeriodo([d], { semBonus: true }), a = n => R.L.find(p => p.nome === n) || { dg: [] }, D = a('DIEGO'), dias = mpDias(D)[0];
+      const meu = D.dg.map(x => x.eu || x.t).join(' | '), todo = D.dg.map(x => x.t).join(' | ');   // BRUNO conferiu a loja 1: 10 unidades do pedido, não os 4 com nome · loja 2: DIEGO 3 + 1 justo de 9 = 4 pallets
+      return igual([a('BRUNO').confIt, q(D.sepPal), q(a('EDUARDO').sepPal), /EDUARDO|GISELE/.test(meu), /EDUARDO/.test(todo) && /GISELE/.test(todo), q(dias.it), q(dias.pal), q(dias.sep + dias.out + dias.bon - dias.desc) === q(D.pontos)], [10, 4, 5, false, true, 16, 4, true]); }
+    finally { delete expM().dias[d]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); } });
+  await caso('Meus pontos: o login liga pelo nome igual ou pelo que o administrador escolheu, e sem ligação não mostra ninguém', () => { const e0 = expM().equipe; expM().equipe = ['RAMIRO', 'IRIS'];
+    try { return igual([{ nome: 'Ramiro' }, { nome: 'Ramiro S.' }, { nome: 'Ramiro S.', eq: 'RAMIRO' }, { nome: 'Iris', eq: 'RAMIRO' }, { nome: 'Iris', eq: 'SAIU' }].map(mpNomeDe).concat(acNivelDe({ papel: 'op', cargo: 'separacao' }, 'meuspontos'), acNivelDe({ papel: 'op', cargo: 'conferente' }, 'meuspontos')), ['RAMIRO', '', 'RAMIRO', 'RAMIRO', 'IRIS', 1, 0]); } finally { expM().equipe = e0; } });
+  await caso('Expedição (v0.29.47): mais itens do que o pedido da loja pergunta antes, e diminuir ou dia sem pedido não pergunta', () => { const d = '2027-01-05'; expM().dias[d] = { L: { '1': { sep: 'DIEGO 8', atac: 'IRIS 3' } }, pts: { it: { '1': [12, 2] }, ns: { '1|a': { l: '1', p: 'X', m: 'f', q: 'DIEGO' } } } };
+    try { const p = (k, v, l) => !!expPassa(d, l || '1', k, v); return igual([itensPedido(d, '1'), p('sep', 'DIEGO 10'), p('sep', 'DIEGO 11'), p('atac', 'IRIS 6'), p('pesos', 'DIEGO 2'), p('pesos', 'DIEGO 3'), p('fifo', 'IRIS 15'), p('fifo', 'IRIS 16'), p('cTot', 'IRIS'), p('sep', 'DIEGO 50', '9'), (expM().dias[d].L['1'].sep = 'DIEGO 50') && p('sep', 'DIEGO 40')], [[13, 2], false, true, true, false, true, false, true, false, false, false]); } finally { delete expM().dias[d]; } });
+  await caso('Dois PCs anotam separadores diferentes na mesma loja: os dois nomes ficam, e tirar ou trocar nome continua como era', () =>
+    igual([['', 'RAMIRO', 'IRIS'], ['RAMIRO', 'RAMIRO, IRIS', 'RAMIRO, KLEBER'], ['RAMIRO', 'IRIS', 'KLEBER'], ['', '—', 'IRIS'], ['RAMIRO', '', 'RAMIRO, IRIS'], ['', 'IRIS', 'IRIS']].map(x => jtNomes(...x)), ['IRIS, RAMIRO', 'RAMIRO, KLEBER, IRIS', '', '', '', 'IRIS']));
+  await caso('Turno de dias atrás: avisa só com a nuvem ligada e ainda muda, e turno de ontem não conta', () => { const s0 = S, g = [SEG.on, SEG.meta, SEG.user, SEG.travado, NUV.ult]; const dias = n => { const x = new Date(isoHoje() + 'T12:00:00'); x.setDate(x.getDate() - n); return isoD(x); };
+    try { S = diaNovo(); S.recs = [{ cod: '1', dest: '1', qPed: 1 }]; SEG.on = true; SEG.meta = { nuvem: { area: 'x' } }; SEG.user = { id: 'a' }; SEG.travado = false; NUV.ult = ''; const v = n => { S.turno = dias(n); return turnoAntigo(); }, a = [v(6), v(2), v(1), v(0), v(-1)]; NUV.ult = '20:00'; a.push(v(6)); NUV.ult = ''; SEG.meta = {}; a.push(v(6)); SEG.meta = { nuvem: { area: 'x' } }; S.recs = []; a.push(v(6)); return igual(a, [6, 2, 0, 0, 0, 0, 0, 0]); }
+    finally { S = s0; [SEG.on, SEG.meta, SEG.user, SEG.travado, NUV.ult] = g; } });
   await caso('Pontos (01/01/2027): loja sem separador não dá ponto a outro, conferente do peso ganha só pelo lote pesado e perde na mesma proporção', () => {
     const d = '2027-01-05', v = '2027-01-04', div0 = M.div, ct0 = M.contagem, g0 = M.ptsItem; M.contagem = {}; M.div = []; M.ptsItem = { desde: d };
     const L = { '1': { pesos: 'ANDRE 4', cPeso: 'ANDRE', lotes: 4, kg: 80 }, '2': { sep: 'DIEGO 6', cPeso: 'ANDRE' }, '3': { sep: 'DIEGO 3', pesos: 'ANDRE 2', cPeso: 'ANDRE' }, '4': { sep: 'DIEGO 3, FULANO 3 + FULANO 3', pesos: 'ANDRE 2', cPeso: 'ANDRE', kg: 30 } };

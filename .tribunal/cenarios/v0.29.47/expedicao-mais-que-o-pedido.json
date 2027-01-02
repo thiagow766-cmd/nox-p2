@@ -1,0 +1,208 @@
+{
+ "nome": "Expedição: 50 itens numa loja que pediu 13 pergunta antes de lançar",
+ "objetivo": "F-529: o Enter repetido não lança; Cancelar guarda o que foi digitado; Lançar assim mesmo grava; no painel da célula o 5 de 50 não fica gravado; diminuir não pergunta",
+ "tela": "#expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "S.colab={'1':'RAMIRO'};mudou();desenhar()",
+   "nome": "RAMIRO separou a loja 1"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "#qkN"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.value==='IRIS'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='fifo'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "1:50 2:3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Mais itens/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['1']||{}).fifo||'')===''&&(((expDia(S.turno)||{L:{}}).L['2']||{}).fifo||'')===''&&$('qkT').value==='1:50 2:3'&&document.activeElement.id==='qkT'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Lançar assim mesmo'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['1']||{}).fifo||'')==='IRIS 50'&&(((expDia(S.turno)||{L:{}}).L['2']||{}).fifo||'')==='IRIS 3'"
+   }
+  },
+  {
+   "anotar": "agora a célula da loja 3, pelo painel: 9 unidades no pedido"
+  },
+  {
+   "js": "expSel={l:'3',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 3 aberta (seta e Enter já provados no C1-R05)"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "!/50/.test((((expDia(S.turno)||{L:{}}).L['3']||{}).sep||''))&&$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')===''"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,140)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pq==='RAMIRO'"
+   }
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "focar": "#pnTxt"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "RAMIRO 90"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

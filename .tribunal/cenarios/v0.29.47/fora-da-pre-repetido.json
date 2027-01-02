@@ -1,0 +1,172 @@
+{
+ "nome": "Item fora da pré que a loja já tem: pergunta antes de contar duas vezes",
+ "objetivo": "F-529: cancelar volta à janela com o que foi digitado; Lançar mais um grava; produto novo não pergunta",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/já está na loja 1/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fPr').value==='BATATA PRE-FRITA PUBLIC 2KG (789043)'&&$('fCx').value==='4'&&$('fLj').value==='1'&&document.activeElement.id==='fPr'&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Lançar mais um'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===1&&String(S.fora[0].cx)==='4'"
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRODUTO QUE NINGUEM PEDIU"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===2"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

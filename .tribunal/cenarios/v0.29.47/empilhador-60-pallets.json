@@ -1,0 +1,108 @@
+{
+ "nome": "Empilhador: 60 pallets num produto que tem menos pergunta antes",
+ "objetivo": "F-528: o Enter repetido não grava; Cancelar deixa o cursor no campo; Gravar aceita o número como foi digitado; pallet incompleto arredondado para cima não pergunta",
+ "tela": "#empilhador",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "S.desceu={'1120924':'RAMIRO'};empAnotar('1120924');mudou();desenhar()",
+   "nome": "RAMIRO desceu o produto"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'tem '+divisaoDesceu(empItem('1120924')).tot"
+  },
+  {
+   "focar": "[data-dmadd='1120924']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "IRIS"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.dmp!==undefined"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/60/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'&&!S.desceuMais['1120924'][0].p"
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!S.desceuMais['1120924'][0].p&&document.activeElement.dataset.dmp!==undefined"
+   }
+  },
+  {
+   "js": "window._t=Math.ceil(divisaoDesceu(empItem('1120924')).tot)",
+   "nome": "pallets inteiros do produto"
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "js": "/^Gravar 60/.test(document.activeElement.textContent)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "S.desceuMais['1120924'][0].p===60&&$('modal').hidden"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

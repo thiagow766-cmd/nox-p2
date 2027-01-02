@@ -46,6 +46,11 @@ function jtNoLugar(a, b, p, dois) {
 /** Os objetos que estão em mais de um lugar dentro de L. */
 function jtDivididos(L) { const visto = new Set(), dois = new Set(), anda = o => { if (!o || typeof o !== 'object') return; if (visto.has(o)) { dois.add(o); return; } visto.add(o); if (Array.isArray(o)) o.forEach(anda); else for (const k in o) anda(o[k]); }; L.forEach(anda); return dois; }
 
+/** Quem separa a loja: loja dividida é o normal do turno. Dois PCs que só acrescentaram nomes ao mesmo tempo ficam com os dois (dono, 01/01/2027, F-532).
+    Se um deles tirou ou trocou alguém que já estava lá, é disputa, como nos outros lugares. */
+const JT_NOMES = /^S\/(colab|colabP)\/[^/]+$/;
+function jtNomes(b, m, t) { const [B, M_, T_] = [b, m, t].map(x => nomesSep(typeof x === 'string' ? x : '')); return M_.length && T_.length && B.every(n => M_.indexOf(n) >= 0 && T_.indexOf(n) >= 0) ? T_.concat(M_.filter(n => T_.indexOf(n) < 0)).join(', ') : ''; }
+
 /** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0; primeira: este PC acabou de sair do app antigo (faltam: quantos lugares da nuvem não estão aqui) } */
 function jtUm(b, m, t, p, C) {
   if (jtIgual(m, t)) return m;
@@ -67,6 +72,7 @@ function jtUm(b, m, t, p, C) {
     if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   if (C.temBase && C.antes && C.antes(p, t) && !C.antes(p, m)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o da nuvem já foi trocado ou apagado antes, e o daqui é novo: o velho que voltou não vence a correção (F-572)
+  if (C.temBase && C.confia && JT_NOMES.test(p)) { const j = jtNomes(b, m, t); if (j) return j; }
   const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (C.temBase && jtCheio(m) && jtCheio(t) && C.antes && !C.antes(p, t)) C.duvida.push({ p, ficou: m, saiu: t, antigo: 2 }); if (!C.temBase && C.sem) C.sem.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565, F-570: sem base, nenhum dos dois some calado
   return aqui ? m : t;
 }

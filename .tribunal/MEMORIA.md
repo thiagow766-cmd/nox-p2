@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 21:16 · app v0.29.46 · ciclo 2 · 643 achado(s), 50 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
@@ -743,6 +743,14 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-048 | 01/01/2027 | Conferente do peso vale o dobro: 0,20 por lote pesado e perde 2 por divergência aceita (era 0,10 e 1). | dono | Resposta do dono em 01/01/2027: 'segunda, dobro'. Fecha o número que faltava na D-045. Já era o que estava no código (0996039). | F-509, F-522, D-045 |
 | D-049 | 01/01/2027 | Trava de versão: PC com o app desatualizado não trabalha nem troca nada com a nuvem até atualizar. Quando sai versão nova, o app avisa; enquanto atualiza, fica fora do ar, e volta sozinho. Pedido do dono em 01/01/2027, para não acontecer falha de PC em versão diferente. | usuario |  | F-591 |
 | D-050 | 01/01/2027 | v0.29.46 publicada em 01/01/2027, à noite (21:16 de Brasília), antes da segunda combinada: não havia turno acontecendo. Cada aparelho atualiza antes de ser usado de novo; segunda às 10:00 vira a conferência de todos os PCs. | usuario | Dono, por escrito, em 01/01/2027: 'Pode publicar então.' Muda a data da D-047. |  |
+| D-051 | 01/01/2027 | Versão nova que não chega num PC: ele trabalha sem nuvem e atualiza depois, em vez de travar. Loja com só parte dos itens anotada: itens sem nome não dão ponto a ninguém e o Novo dia avisa (confirma D-044 e F-595). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-052 | 01/01/2027 | Conferente de unidades ganha por todos os itens da loja que conferiu, mesmo que só parte tenha separador anotado (F-600). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-053 | 01/01/2027 | Dois PCs marcam separadores diferentes na mesma loja ao mesmo tempo: ficam os dois nomes (F-532). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-054 | 01/01/2027 | Item que sai por motivo justo: o separador mantém a parte dele nos pallets da loja, e o empilhador mantém o que já desceu (F-531). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-055 | 01/01/2027 | Número acima do possível (ressuprimento maior que o produto, itens acima do pedido, fora da pré repetido): o app pergunta antes de gravar, sem travar (F-528, F-529). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-056 | 01/01/2027 | Pesagem pelo teclado: A soma um pallet azul e M um marrom no campo da tara (F-523). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-057 | 01/01/2027 | PC que volta com turno de dias atrás: aviso ao abrir (F-541). | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
+| D-058 | 01/01/2027 | Separador vê os próprios pontos, e só os dele. | usuario | Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado. |  |
 
 ## Testes salvos (último resultado)
 

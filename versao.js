@@ -112,7 +112,7 @@ async function versForaDoAr(pediu) {
   if (j && j.para) { VERS.perdeu = j.perdeu || ''; if (versMaior(j.para, versMinha())) VERS.vezes = j.n || 1; else VERS.veio = versMinha(); }
   // A cópia do app neste PC trocou com a página aberta (outra janela atualizou, ou o PC veio de uma versão sem a trava e abriu com arquivos das duas): esta página passa para ela pelo mesmo caminho (F-614)
   const S_ = navigator.serviceWorker; if (S_ && S_.controller) S_.addEventListener('controllerchange', async () => {
-    try { const v = (await caches.keys()).map(k => (k.match(/^noxp2-([\d.]+)-app$/) || [])[1]).filter(v => v && !versMaior(versMinha(), v))[0]; if (v && !VERS.nova && !VERS.fora) versAchou(v, 'pc'); }
+    try { const v = (await caches.keys()).map(k => (k.match(/^noxp2-([\d.]+)-app$/) || [])[1]).filter(v => v && !versMaior(versMinha(), v)).sort((a, b) => versMaior(a, b) ? -1 : 1)[0]; if (v && !VERS.nova && !VERS.fora) versAchou(v, 'pc'); }
     catch (e) { console.warn('Atualizar:', e); if (![...document.querySelectorAll('input')].some(x => x.type !== 'checkbox' && x.type !== 'radio' && x.value !== x.defaultValue)) location.reload(); } });   // a página misturada pode estar sem uma função: recarrega, se ninguém digitou nada
   const sempre = () => { versOlhar(); }, zera = () => { VERS.olhou = VERS.tentou = -1e9; };
   window.addEventListener('offline', zera); window.addEventListener('online', () => { zera(); versOlhar(); }); window.addEventListener('focus', () => versOlhar(15000)); document.addEventListener('visibilitychange', () => { if (!document.hidden) versOlhar(15000); });

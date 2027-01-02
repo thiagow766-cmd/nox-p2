@@ -122,6 +122,11 @@ const TREINO = {
     ['#v-colaboradores table', 'Cada pessoa com itens, conferências, pallets e pontos. Clique no nome para ver o dia a dia; o botão PDF gera o relatório.'],
     ['#v-colaboradores table', '<b>Diverg. por 1.000 itens</b>: divergências aceitas nos itens que a pessoa separou, a cada 1.000 itens separados (quem separa muito não fica em desvantagem). <b>Constância</b>: 100% = pontos parecidos todo dia.', '', 'n3']
   ],
+  meuspontos: [
+    ['#v-meuspontos .kpis', 'Os seus pontos no período, com os itens e os pallets que você separou. Aqui aparecem só os seus números.'],
+    ['#mpK', 'Escolha o dia, a semana, o mês ou o ano.'],
+    ['#mpTab', 'Um dia por linha. <b>De onde vem</b> mostra cada loja e cada desconto daquele dia.']
+  ],
   pontuacao: [
     ['#v-pontuacao table', 'O valor de cada regra dos pontos. Mude o número e ele vale na hora para todos os quadros; cada mudança fica registrada.', 'mexe'],
     ['#v-pontuacao table', 'O valor de cada regra dos pontos e descontos.', 'ver'],

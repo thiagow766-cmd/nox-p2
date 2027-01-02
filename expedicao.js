@@ -602,6 +602,25 @@ const proxMes = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMont
 function gruposDe(txt) { return normE(txt).split('+').map(g => g.split(',').map(p => { p = p.trim(); const m = p.match(/^([A-Z][A-Z ]*?)\s*(\d+)?$/); return m ? { n: m[1].trim(), q: m[2] ? Number(m[2]) : null } : null; }).filter(Boolean)).filter(g => g.length); }
 const textoGrupos = G => G.filter(g => g.length).map(g => g.map(x => x.n + (x.q != null ? ' ' + x.q : '')).join(', ')).join(' + ');
 /** Põe (ou atualiza) um nome numa célula. modo 'junto' = mesmo grupo (vírgula); 'sep' = novo grupo (+). */
+/** Itens que a loja tem no pedido do dia, contando os que saíram com motivo: [unidades, peso]. null = o app não tem o pedido deste dia, e não há com o que comparar. */
+function itensPedido(d, l) { const p = (expDia(d) || {}).pts || {}, i = (p.it || {})[l]; if (!i) return null; const ns = Object.values(p.ns || {}).filter(x => String(x.l) === String(l)), nP = ns.filter(x => x.t === 'p').length; return [n_(i[0]) + ns.length - nP, n_(i[1]) + nP]; }
+/** Dono, 01/01/2027 (F-529): cada item lançado vale ponto. Se a célula passa dos itens que a loja pediu, devolve a frase da pergunta ('' = está dentro).
+    Separador e Atacado dividem as unidades; o FIFO é lançado à parte, sobre a loja toda. Diminuir nunca pergunta. */
+function expPassa(d, l, k, novo) {
+  const it = EXP_CONF.indexOf(k) >= 0 ? null : itensPedido(d, l); if (!it) return '';
+  const r = expLinha(expDia(d), l), t = x => lerCelula(normLanc(x || '', false)).total, soma = v => t(v) + (k === 'sep' ? t(r.atac) : k === 'atac' ? t(r.sep) : 0), tem = k === 'pesos' ? it[1] : k === 'fifo' ? it[0] + it[1] : it[0], fica = soma(novo);
+  return fica > tem && fica > soma(r[k]) ? '<b>Loja ' + esc(l) + '</b>: ' + nf(fica, 0) + ' em ' + EXP_CURTO[k] + ', e o pedido tem ' + (tem ? nf(tem, 0) : 'nenhum') : '';
+}
+/** A célula como estava quando o cursor entrou no campo de itens: cancelar a pergunta volta a ela, e não ao número pela metade (o 5 de 50). */
+let expEra = null;
+function perguntarItens(frases, grava, volta) {
+  janela('Mais itens do que a loja pediu?', frases.slice(0, 12).map(f => '<p>' + f + '.</p>').join('') + (frases.length > 12 ? '<p>E mais ' + (frases.length - 12) + ' loja(s).</p>' : '') + '<p class="hint">Cada item vale ponto. Confira o número antes de lançar.</p>', [['Lançar assim mesmo', 'dng', grava], ['Cancelar', '', volta || null]], 1);
+}
+/** Grava a célula; se ela passa do pedido, pergunta antes. foco = para onde o cursor volta. */
+function gravarCelPergunta(d, l, k, v, depois, foco) {
+  const p = expPassa(d, l, k, v), faz = () => { gravarCel(d, l, k, v); depois(); }, volta = () => { const E = expEra; if (E && E.d === d && E.l === l && E.k === k && E.ult !== E.v && (expLinha(expDia(d), l)[k] || '') === E.ult) { gravarCel(d, l, k, E.v); E.ult = E.v; atualizarDia(); } desenharPainel(); setTimeout(() => { const f = document.querySelector(foco); if (f) { f.focus(); try { f.select(); } catch (e) {} } }, 0); };
+  if (p) perguntarItens([p], faz, volta); else faz();
+}
 function addNome(txt, nome, q, modo, conf) {
   nome = normE(nome);
   if (conf) { const l = lerConf(txt); if (l.indexOf(nome) < 0) l.push(nome); return l.join(', '); }
@@ -725,7 +744,7 @@ function lerPainel(refazer) {
   }
   return textoGrupos(expPn.modo === 'sep' ? it.map(x => [x]) : [it]);
 }
-function salvarPainel(refazer) { if (!expSel) return; const v = lerPainel(refazer); gravarCel(expData, expSel.l, expSel.k, v); const r = expLinha(expDia(expData), expSel.l); $('pnTxt').value = r[expSel.k] || ''; atualizarDia(); }
+function salvarPainel(refazer, foco) { if (!expSel) return; const { l, k } = expSel, d = expData; gravarCelPergunta(d, l, k, lerPainel(refazer), () => { const r = expLinha(expDia(d), l); if ($('pnTxt') && expSel && expSel.l === l && expSel.k === k) $('pnTxt').value = r[k] || ''; atualizarDia(); }, foco || '#pnTxt'); }
 function moverSel(dl, dk) {
   const L = calcExp(expDia(expData)).L.map(x => x.loja), K = EXP_COLS.map(c => c[0]);
   if (!expSel) expSel = { l: L[0], k: K[0] };
@@ -749,12 +768,16 @@ function lancarRapido() {
   if (/^todas$/i.test(txt) && !todas.length && EXP_CONF.indexOf(expQk.k) >= 0) { aviso('Nenhuma loja atendida neste dia: nada a lançar.', 'bad'); return; }
   if (/^todas$/i.test(txt)) itens = (todas.length ? todas : lojas).map(l => ({ l, q: qp }));
   else txt.split(/[\s,;]+/).filter(Boolean).forEach(tk => { const m = tk.match(/^(\d+)(?:[:=x\-](\d+))?$/i); if (!m) { err.push(tk); return; } itens.push({ l: String(Number(m[1])), q: m[2] ? Number(m[2]) : qp }); });
-  itens.forEach(x => { if (lojas.indexOf(x.l) < 0) { err.push('loja ' + x.l); return; } if (!conf && x.q == null) { err.push(x.l + ' sem itens'); return; }
-    const r = dia.L[x.l] || {}; gravarCel(expData, x.l, k, addNome(r[k] || '', nome, x.q, expQk.modo, conf)); feitas.push(x.l); });
-  if (feitas.length) { $('qkT').value = ''; atualizarDia(); desenharPainel(); }
+  const vai = itens.filter(x => { if (lojas.indexOf(x.l) < 0) { err.push('loja ' + x.l); return false; } if (!conf && x.q == null) { err.push(x.l + ' sem itens'); return false; } return true; }), d0 = expData, modo = expQk.modo;
+  const cel = x => addNome(expLinha(expDia(d0), x.l)[k] || '', nome, x.q, modo, conf), passa = [...new Set(vai.map(x => expPassa(d0, x.l, k, cel(x))).filter(Boolean))];
+  const grava = () => {
+  vai.forEach(x => { gravarCel(d0, x.l, k, cel(x)); feitas.push(x.l); });
+  if (feitas.length) { if ($('qkT')) $('qkT').value = ''; atualizarDia(); desenharPainel(); }
   const alto = itens.filter(x => x.q > 500 && feitas.includes(x.l));
   if (alto.length) err.push('CONFIRA a quantidade muito alta: ' + alto.map(x => x.l + ':' + x.q).join(', '));
   aviso((feitas.length ? nome + ' lançado em ' + feitas.length + ' loja(s) · ' + EXP_CURTO[k] : 'Nada lançado') + (err.length ? '. Não entendi: ' + err.join(', ') : '.'), err.length ? 'bad' : undefined);
+  };
+  if (passa.length) perguntarItens(passa, grava); else grava();   // cancelou: o que foi digitado continua no campo
 }
 function repetirConferentes() {
   // último dia com conferente de unidades ou total (o Conf. peso automático sozinho não conta)
@@ -842,8 +865,8 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.dataset.pn !== undefined) { const lb = t.closest('label'); lb.classList.toggle('on', t.checked); const q = lb.querySelector('[data-pq]');
     if (t.checked && q && !q.value) { const outros = [...document.querySelectorAll('#pnL [data-pq]')].map(x => x.value).filter(Boolean); if (outros.length && expPn.modo === 'junto') q.value = outros[outros.length - 1]; setTimeout(() => q.focus(), 0); }
     salvarPainel(); return; }
-  if (t.dataset.pq !== undefined) { if (/\D/.test(t.value)) { aviso('Itens: só número inteiro. ' + t.value + ' não foi lançado.', 'bad'); t.value = ''; } salvarPainel(); return; }
-  if (t.id === 'pnTxt' && expSel) { gravarCel(expData, expSel.l, expSel.k, t.value); atualizarDia(); desenharPainel(); return; }
+  if (t.dataset.pq !== undefined) { if (/\D/.test(t.value)) { aviso('Itens: só número inteiro. ' + t.value + ' não foi lançado.', 'bad'); t.value = ''; } salvarPainel(undefined, '#pnL [data-pq="' + CSS.escape(t.dataset.pq) + '"]'); return; }
+  if (t.id === 'pnTxt' && expSel) { gravarCelPergunta(expData, expSel.l, expSel.k, t.value, () => { atualizarDia(); desenharPainel(); }, '#pnTxt'); return; }
   if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, '')), mil = semMilhar(raw);   // cada parcela da conta segue a regra do número sozinho: 1.130+200 = 1.330 (F-389, 26/12)
     if (conta && contaV(mil) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
     const v = n_(contaV(mil)), dec = contaV(raw);
@@ -882,7 +905,10 @@ function trazerMesArquivo(f) {
     .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad'));
 }
 $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { if (/\D/.test(e.target.value)) { aviso('Itens: só número inteiro (ex.: 15).', 'bad'); e.target.setAttribute('aria-invalid', 'true'); return; }   // F-162: "1,5" não vira 15
-    e.target.removeAttribute('aria-invalid'); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); } salvarPainel(); } });
+    e.target.removeAttribute('aria-invalid'); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); }
+    // enquanto digita vai gravando; número que passa do pedido espera a pessoa sair do campo, e aí pergunta (F-529)
+    if (!expPassa(expData, expSel.l, expSel.k, lerPainel())) { salvarPainel(); if (expEra) expEra.ult = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; } } });
+$('v-expedicao').addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.pq !== undefined && expSel) { const v = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; expEra = { d: expData, l: expSel.l, k: expSel.k, v, ult: v }; } });
 $('v-expedicao').addEventListener('keydown', e => { if (e.target.id === 'qkT' && e.key === 'Enter') { e.preventDefault(); lancarRapido(); } if (e.target.dataset && e.target.dataset.pq !== undefined && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => {
   if (telaAtual !== 'expedicao' || expAba !== 'dia' || !expData) return;

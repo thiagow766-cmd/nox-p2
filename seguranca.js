@@ -266,9 +266,9 @@ TELAS.seguranca = function () {
   h += '<div class="tabs">' + [['pessoas', 'Pessoas (' + us.length + ')'], ['cargos', 'Cargos e permissões'], ['protecao', 'Proteção e registro']].map(a => '<button data-sab="' + a[0] + '" class="' + (segAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';
   if (segAba === 'cargos') { h += acCargosHtml(); $('v-seguranca').innerHTML = h; return; }
   if (segAba === 'pessoas') {
-  h += '<div class="card"><div class="hd"><h3>Pessoas</h3><span class="sub">Cada uma entra com o próprio login. Administrador vê e troca as senhas.</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th>Cargo</th><th>Pode usar</th><th>Treinamento</th><th>Senha</th><th></th></tr></thead><tbody>' +
+  h += '<div class="card"><div class="hd"><h3>Pessoas</h3><span class="sub">Cada uma entra com o próprio login. Administrador vê e troca as senhas.</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th>Cargo</th><th title="De quem são os pontos na tela Meus pontos">Na equipe</th><th>Pode usar</th><th>Treinamento</th><th>Senha</th><th></th></tr></thead><tbody>' +
     us.map(u => { const adm = u.papel === 'admin', aj = !adm && Object.keys(u.ajuste || {}).length, T = u.trein || {}, nM = adm ? 0 : AC_FUN.filter(f => f[0] !== 'pontos' && acNivelDe(u, f[0]) >= 1 && TREINO[f[0]]).length, nF = adm ? 0 : AC_FUN.filter(f => acNivelDe(u, f[0]) >= 1 && (Number(T[f[0]]) || 0) >= acNivelDe(u, f[0]) && TREINO[f[0]]).length;
-      return '<tr><td><b>' + esc(u.nome) + '</b>' + (SEG.user.id === u.id ? ' <span class="st ok">entrado</span>' : '') + '</td><td>' + (adm ? 'Administrador' : '<select class="in" data-scargo="' + esc(u.id) + '">' + AC_CARGO_NOMES.map(c => '<option value="' + c[0] + '"' + (c[0] === u.cargo ? ' selected' : '') + '>' + esc(c[1]) + '</option>').join('') + '</select>') + '</td>' +
+      return '<tr><td><b>' + esc(u.nome) + '</b>' + (SEG.user.id === u.id ? ' <span class="st ok">entrado</span>' : '') + '</td><td>' + (adm ? 'Administrador' : '<select class="in" data-scargo="' + esc(u.id) + '">' + AC_CARGO_NOMES.map(c => '<option value="' + c[0] + '"' + (c[0] === u.cargo ? ' selected' : '') + '>' + esc(c[1]) + '</option>').join('') + '</select>') + '</td><td>' + (adm ? '' : segEquipeSel(u)) + '</td>' +
         '<td>' + (adm ? '<span class="hint">tudo</span>' : esc(acResumo(u)) + (aj ? ' <span class="st w" title="Tem permissões diferentes do cargo">ajustado</span>' : '')) + '</td>' +
         '<td>' + (adm ? '' : (nF >= nM && nM ? '<span class="st ok">concluído</span>' : nF + ' de ' + nM) + (nF ? ' <button class="ac" data-strz="' + esc(u.id) + '" title="Mostra o treinamento de novo no próximo login">Refazer</button>' : '')) + '</td>' +
         '<td>' + (adm ? '<span class="hint">só você (e o código)</span>' : '<span class="mono" id="sv_' + esc(u.id) + '">••••••••</span> <button class="ac" data-sver="' + esc(u.id) + '">Ver</button>') + '</td>' +
@@ -284,6 +284,11 @@ TELAS.seguranca = function () {
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Registro de acesso</h3><span class="sub">Últimas entradas, travas e senhas erradas neste PC</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>' + (lg.length ? lg.map(x => '<tr' + (/errada/.test(x.tipo) ? ' class="pz"' : '') + '><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.nome) + '</td><td>' + esc(x.tipo) + '</td></tr>').join('') : '<tr><td colspan="3" class="hint">Nada ainda.</td></tr>') + '</tbody></table></div></div>';
   $('v-seguranca').innerHTML = h;
 };
+/** A quem da equipe este login corresponde (tela Meus pontos). O nome igual liga sozinho. */
+function segEquipeSel(u) {
+  const E = typeof expM === 'function' ? expM().equipe || [] : [], igual = E.find(n => normE(n) === normE(u.nome)), fixo = E.find(n => normE(n) === normE(u.eq || ''));
+  return '<select class="in" style="width:120px" data-seq="' + esc(u.id) + '" aria-label="Nome na equipe de ' + esc(u.nome) + '"><option value="">' + (igual ? esc(igual) : 'sem ligação') + '</option>' + E.filter(n => n !== igual).map(n => '<option value="' + esc(n) + '"' + (n === fixo ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>';
+}
 async function segCodigoNovo() { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); }   // F-262: só depois de confirmar
 function segMostrarCodigo(codigo) {
   let impresso = 0;   // uma impressão a cada 5 s: Enter repetido não abre uma janela por toque (F-377, 26/12)
@@ -304,6 +309,7 @@ async function segAtivar(nome, senha) {
 }
 $('v-seguranca').addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset && t.dataset.seq && segAdmin()) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.seq); if (!u) return; if (t.value) u.eq = t.value; else delete u.eq; segLog(u.nome + (t.value ? ' ligado a ' + t.value + ' na equipe' : ' sem ligação na equipe')); salvarJa(); desenhar(); return; }
   if (t.dataset && t.dataset.scargo && segAdmin()) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.scargo); if (!u) return; u.cargo = t.value; u.ajuste = {}; segLog(u.nome + ' passou para o cargo ' + acNomeCargo(u.cargo)); salvarJa(); desenhar(); return; }
   if (!t.dataset || !t.dataset.sperm || !segAdmin()) return;
   const [id, k] = t.dataset.sperm.split('|'), u = SEG.meta.usuarios.find(x => x.id === id); if (!u) return;

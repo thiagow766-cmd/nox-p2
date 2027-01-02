@@ -21,6 +21,7 @@ const AC_FUN = [
   ['expedicao', 'Expedição do dia', 'Controle', 2, 'Lançamento da expedição: separadores, caixas, peso e pallets por loja.'],
   ['exppainel', 'Painel da expedição', 'Controle', 1, 'Gráficos e números da expedição do mês.'],
   ['pontos', 'Pontos e índice de acerto', 'Controle', 1, 'Pontos da equipe, índice de acerto e “Quem mais fez” (no Painel da expedição e Relatórios).'],
+  ['meuspontos', 'Meus pontos', 'Controle', 1, 'Cada pessoa vê só os próprios pontos, sem os dos outros.'],
   ['cpedidos', 'Controle de pedidos', 'Controle', 2, 'Pedido × enviado por loja e produto.'],
   ['divergencias', 'Divergências', 'Controle', 2, 'Reclamações das lojas por NF e produto.'],
   ['relatorios', 'Relatórios', 'Controle', 1, 'Relatórios do dia, da semana e do mês.'],
@@ -38,7 +39,7 @@ const AC_CARGO_NOMES = [['encarregado', 'Encarregado'], ['expedicao', 'Expediç�
 const AC_PADRAO = {
   encarregado: { painel: 1, triagem: 2, atacado: 2, empilhador: 2, separacao: 2, peso: 2, memoria: 2, pallets: 1, folhas: 1, expedicao: 2, exppainel: 1, divergencias: 1, contagem: 2, historico: 1 },
   expedicao: { painel: 1, separacao: 1, peso: 1, pallets: 1, folhas: 1, expedicao: 2, exppainel: 1, divergencias: 1, contagem: 2 },
-  separacao: { painel: 1, triagem: 1, empilhador: 1, separacao: 1, peso: 2, pallets: 1, folhas: 1, contagem: 1 },
+  separacao: { painel: 1, triagem: 1, empilhador: 1, separacao: 1, peso: 2, pallets: 1, folhas: 1, contagem: 1, meuspontos: 1 },
   conferente: { painel: 1, separacao: 1, peso: 2, memoria: 1, pallets: 1, folhas: 1, expedicao: 1, divergencias: 2, contagem: 2 }
 };
 const acNomeCargo = k => (AC_CARGO_NOMES.find(c => c[0] === k) || [k, 'Encarregado'])[1];
@@ -129,11 +130,11 @@ document.addEventListener('click', e => {
    3) rede de segurança: o app tira uma foto dos dados ao abrir a tela; se algo mudar enquanto a pessoa só vê,
       volta como estava e não guarda nada. */
 // campos que só mudam o que aparece (datas, filtros, buscas, escolha de loja ou de folha)
-const AC_LIVRES = '#ctDia,#ctCrLoja,#cpT,#cpL,#cpS,#cpB,#pxTurno,#pxDia,#dvTipo,#dvLoja,#dvMes,#dvPer,#dvQ,#expDs,#mesSel,#ppSel,#pesoLoja,#sepLoja,#rlSel,#hsMes,#mSel,#fTipo,#fOri,#fLoja,#busca,#cadBusca,input[type=search],[data-ver]';
+const AC_LIVRES = '#ctDia,#ctCrLoja,#cpT,#cpL,#cpS,#cpB,#pxTurno,#pxDia,#dvTipo,#dvLoja,#dvMes,#dvPer,#dvQ,#expDs,#mesSel,#ppSel,#pesoLoja,#sepLoja,#rlSel,#colSel,#mpSel,#mpQuem,#hsMes,#mSel,#fTipo,#fOri,#fLoja,#busca,#cadBusca,input[type=search],[data-ver]';
 // botões que só mostram, filtram, navegam ou imprimem
 const AC_BT_LIVRE = /^\s*(pdf|imprimir|baixar a folha|baixar o pdf|modo tv|tela cheia|anterior|próxim|abrir \/ fechar todos|fechar|cancelar|copiar)/i;
 function acBotaoLivre(b) {
-  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null || b.closest('.trocaDia')) return true;
+  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.closest('#mpK') || b.closest('#colK') || b.dataset.colp || b.dataset.tab || b.dataset.ver != null || b.closest('.trocaDia')) return true;
   if (b.closest('#mbox')) return /^\s*(fechar|cancelar|copiar|imprimir|já guardei|ok)\s*$/i.test(b.textContent);   // nas janelas: só fechar/copiar/imprimir
   const t = b.textContent.trim(); return /pdf|\.xlsx|planilha \(/i.test(t) || AC_BT_LIVRE.test(t) || ['ppTv', 'ppPdf', 'ppXls', 'ctPdf', 'ctCracha', 'baixar', 'baixarId', 'baixarDia', 'trAjuda'].indexOf(b.id) >= 0;
 }

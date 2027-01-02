@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T00:16:42.374Z",
+ "atualizado": "2027-01-02T00:19:47.889Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25670,7 +25670,7 @@
    "origem": "redteam",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:13:41.791Z",
-   "atualizado": "2027-01-01T03:12:21.695Z",
+   "atualizado": "2027-01-02T00:19:47.886Z",
    "historico": [
     {
      "quando": "2026-12-27T12:13:41.791Z",
@@ -25690,6 +25690,12 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-02T00:19:47.886Z",
+     "status": "aberto",
+     "por": "claude",
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -32151,6 +32157,94 @@
    "texto": "v0.29.46 publicada em 01/01/2027, à noite (21:16 de Brasília), antes da segunda combinada: não havia turno acontecendo. Cada aparelho atualiza antes de ser usado de novo; segunda às 10:00 vira a conferência de todos os PCs.",
    "por": "usuario",
    "motivo": "Dono, por escrito, em 01/01/2027: 'Pode publicar então.' Muda a data da D-047.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-051",
+   "data": "2027-01-02T00:19:47.310Z",
+   "criado": "2027-01-02T00:19:47.310Z",
+   "atualizado": "2027-01-02T00:19:47.310Z",
+   "texto": "Versão nova que não chega num PC: ele trabalha sem nuvem e atualiza depois, em vez de travar. Loja com só parte dos itens anotada: itens sem nome não dão ponto a ninguém e o Novo dia avisa (confirma D-044 e F-595).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-052",
+   "data": "2027-01-02T00:19:47.392Z",
+   "criado": "2027-01-02T00:19:47.392Z",
+   "atualizado": "2027-01-02T00:19:47.392Z",
+   "texto": "Conferente de unidades ganha por todos os itens da loja que conferiu, mesmo que só parte tenha separador anotado (F-600).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-053",
+   "data": "2027-01-02T00:19:47.460Z",
+   "criado": "2027-01-02T00:19:47.460Z",
+   "atualizado": "2027-01-02T00:19:47.460Z",
+   "texto": "Dois PCs marcam separadores diferentes na mesma loja ao mesmo tempo: ficam os dois nomes (F-532).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-054",
+   "data": "2027-01-02T00:19:47.531Z",
+   "criado": "2027-01-02T00:19:47.531Z",
+   "atualizado": "2027-01-02T00:19:47.531Z",
+   "texto": "Item que sai por motivo justo: o separador mantém a parte dele nos pallets da loja, e o empilhador mantém o que já desceu (F-531).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-055",
+   "data": "2027-01-02T00:19:47.604Z",
+   "criado": "2027-01-02T00:19:47.604Z",
+   "atualizado": "2027-01-02T00:19:47.604Z",
+   "texto": "Número acima do possível (ressuprimento maior que o produto, itens acima do pedido, fora da pré repetido): o app pergunta antes de gravar, sem travar (F-528, F-529).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-056",
+   "data": "2027-01-02T00:19:47.674Z",
+   "criado": "2027-01-02T00:19:47.674Z",
+   "atualizado": "2027-01-02T00:19:47.674Z",
+   "texto": "Pesagem pelo teclado: A soma um pallet azul e M um marrom no campo da tara (F-523).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-057",
+   "data": "2027-01-02T00:19:47.745Z",
+   "criado": "2027-01-02T00:19:47.745Z",
+   "atualizado": "2027-01-02T00:19:47.745Z",
+   "texto": "PC que volta com turno de dias atrás: aviso ao abrir (F-541).",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-058",
+   "data": "2027-01-02T00:19:47.817Z",
+   "criado": "2027-01-02T00:19:47.817Z",
+   "atualizado": "2027-01-02T00:19:47.817Z",
+   "texto": "Separador vê os próprios pontos, e só os dele.",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Sim', à pergunta sobre fazer as escolhas 3 a 9 como recomendado.",
    "ref": [],
    "rodada": null
   }

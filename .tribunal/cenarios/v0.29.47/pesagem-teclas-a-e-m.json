@@ -1,0 +1,204 @@
+{
+ "nome": "Pesagem: A soma um pallet azul e M um marrom, no peso e na tara",
+ "objetivo": "F-523: um lote normal sai em peso + A + Enter; M soma marrom; Ctrl+Z desfaz; letra não estraga o número; tara sem marca manda abrir a janela; no botão da tara o Enter depois da tecla desce para o próximo lote",
+ "tela": "#peso",
+ "prep": "amostra",
+ "passos": [
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "digitar": "245,5"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058'),d=S.peso[x.k];return d.M===30&&d.pal.length===1&&d.pal[0].o==='a'&&Math.abs(numV(d.H)-245.5)<1e-9})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.value==='245,5'&&/azul, tara 30 kg/.test($('toast').textContent)"
+   }
+  },
+  {
+   "foto": "depois-do-a"
+  },
+  {
+   "tecla": "m"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k].M===55&&S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k].pal.map(p=>p.o).join('')==='am'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k].M===30&&S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k].pal.length===1"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "anotar": "lote 2: a tara primeiro, depois o peso. Conta inválida no peso não deixa somar"
+  },
+  {
+   "digitar": "12+"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "!(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k]||{}).M&&$('toast').textContent.includes('Conta inválida')&&document.activeElement.value==='12+'"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "300"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pal!==undefined"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "A"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k].M===60&&document.activeElement.dataset.pal!==undefined&&document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "anotar": "no botão da tara sem ter usado a tecla, Enter continua abrindo a janela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pal!==undefined"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "anotar": "tara antiga, sem marca: a tecla não soma por cima"
+  },
+  {
+   "js": "S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k]=Object.assign(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k]||{},{M:22});mudou();desenhar()",
+   "nome": "lote com tara de 22 kg sem origem"
+  },
+  {
+   "focar": "#v-peso [data-col='H'][data-pk]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k].M===22&&/22 kg de tara sem marca/.test($('toast').textContent)&&document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

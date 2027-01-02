@@ -148,6 +148,46 @@ document.addEventListener('change', e => { const t = e.target; if (!t.dataset ||
 document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('#ptPadrao'))) return;
   janela('Voltar ao padrão?', '<p>Todas as regras voltam aos valores que vieram com o app. Fica registrado nas mudanças.</p>', [['Voltar ao padrão', 'dng', () => { PTS_REGRAS.forEach(r => { if (ptsValor(r[0]) !== ptsPadrao(r[0])) ptsMudar(r[0], ptsPadrao(r[0])); }); }], ['Cancelar', '', null]]); });
 
+/* ---------- meus pontos (dono, 01/01/2027: o separador vê os próprios pontos, e só os dele) ---------- */
+let mpKind = 'semana', mpId = null, mpVer = '';
+/** Nome na equipe de quem entrou: o que o administrador ligou em Pessoas ou, sem isso, o nome igual ao do login. '' = nenhum. */
+function mpNomeDe(u) {
+  const eq = (expM().equipe || []).concat(expM().saiu || []); if (!u) return '';
+  return (u.eq && eq.find(n => normE(n) === normE(u.eq))) || eq.find(n => normE(n) === normE(u.nome)) || '';
+}
+const mpLivre = () => typeof SEG === 'undefined' || !SEG.on || !SEG.user || SEG.user.papel === 'admin';   // administrador (ou sem login): escolhe de quem ver
+const mpQuem = () => mpLivre() ? mpVer || mpNomeDe(SEG.user) || (expM().equipe || [])[0] || '' : mpNomeDe((SEG.meta.usuarios || []).find(u => u.id === SEG.user.id) || SEG.user);
+const mpPt = n => (n < -0.004 ? '−' : '') + fPt(Math.abs(n));
+const MP_BON = ['seq', 'meta', 'cons'];
+function mpDias(p) {
+  const D = {}, dia = d => D[d] = D[d] || { d, it: 0, pal: 0, sep: 0, out: 0, bon: 0, desc: 0 };
+  (p.dg || []).forEach(x => { const o = dia(x.d); if (x.c === 'sep') { o.sep += x.v; o.it += n_(x.it); o.pal += n_(x.pal); } else o[MP_BON.indexOf(x.c) >= 0 ? 'bon' : 'out'] += x.v; });
+  (p.det || []).forEach(x => { dia(x.d).desc += x.v; }); return Object.values(D).sort((a, b) => b.d.localeCompare(a.d));
+}
+TELAS.meuspontos = function () {
+  const kinds = [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano']], O = opcoesPainel(mpKind), el = $('v-meuspontos'), livre = mpLivre(), nome = mpQuem();
+  if (!O.find(o => o.id === mpId)) mpId = O.length ? O[0].id : null; const per = O.find(o => o.id === mpId);
+  let h = topo('Meus pontos', livre ? 'Cada pessoa vê aqui só os próprios pontos. Como administrador, você escolhe de quem ver.' : 'O que você fez e quanto valeu. Aqui aparecem só os seus números.',
+    '<div class="bar" style="margin:0"><span class="seg" id="mpK">' + kinds.map(k => '<button data-mpk="' + k[0] + '" class="' + (mpKind === k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('') + '</span>' +
+    (O.length ? '<select class="in" id="mpSel" aria-label="Período">' + O.map(o => '<option value="' + esc(o.id) + '"' + (o.id === mpId ? ' selected' : '') + '>' + esc(o.nome.trim()) + '</option>').join('') + '</select>' : '') +
+    (livre && (expM().equipe || []).length ? '<select class="in" id="mpQuem" aria-label="Pessoa">' + expM().equipe.map(n => '<option value="' + esc(n) + '"' + (normE(n) === normE(nome) ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' : '') + '</div>');
+  if (!nome) { el.innerHTML = h + semDados(livre ? 'Cadastre a equipe na Expedição (botão Equipe e lojas).' : 'O seu login (<b>' + esc(SEG.user.nome) + '</b>) ainda não está ligado a um nome da equipe. Peça ao administrador: Segurança e login, Pessoas, coluna Na equipe.'); return; }
+  const R = per ? pontosPeriodo(per.datas) : { L: [] }, p = R.L.find(x => x.nome === normE(nome));
+  if (!p) { el.innerHTML = h + semDados('<b>' + esc(nome) + '</b> não tem lançamento neste período.'); return; }
+  const D = mpDias(p), s = k => D.reduce((a, x) => a + x[k], 0), out = s('out') > 0, m = (v, neg) => v > 0 ? (neg ? '−' : '') + fPt(v) : '—', v = mpPt;
+  h += '<h2 style="margin-top:0">' + esc(nome) + '</h2>' + kpis([[mpPt(p.pontos), 'pontos'], [nf(s('it'), 1), 'itens separados'], [f1(s('pal')), 'pallets separados'], [fPt(s('bon')), 'bônus'], [p.desc ? '−' + fPt(p.desc) : '0', 'descontos', !!p.desc]]) +
+    '<div class="tw"><table class="lt" id="mpTab"><thead><tr><th>Dia</th><th class="n">Pontos</th><th></th><th class="n">Itens separados</th><th class="n">Pallets separados</th><th class="n">Pontos da separação</th>' + (out ? '<th class="n">Outras funções</th>' : '') + '<th class="n">Bônus</th><th class="n">Descontos</th></tr></thead><tbody>' +
+    D.map(x => '<tr><td>' + esc(br(x.d)) + '</td><td class="n"><b>' + v(x.sep + x.out + x.bon - x.desc) + '</b></td><td><button class="ac" data-ver="' + esc(x.d) + '">De onde vem</button></td><td class="n">' + (x.it ? nf(x.it, 1) : '—') + '</td><td class="n">' + (x.pal ? f1(x.pal) : '—') + '</td><td class="n">' + m(x.sep) + '</td>' + (out ? '<td class="n">' + m(x.out) + '</td>' : '') + '<td class="n">' + m(x.bon) + '</td><td class="n">' + m(x.desc, true) + '</td></tr>').join('') +
+    '</tbody></table></div><p class="hint">' + (R.nova ? 'Separação: cada item vale ' + fPt(PTN.itSep) + ' e cada pallet da sua parte da loja vale ' + fPt(PTN.palSep) + '. ' : '') + (R.mista ? 'Até ' + br(diaAntes(M.ptsItem.desde)) + ' vale a regra antiga, 1 pallet = 1 ponto. ' : '') + 'Faltou uma loja ou um item? Confira com o encarregado quem ficou anotado na Separação.</p>';
+  el.innerHTML = h;
+};
+function mpDetalhe(d) {
+  const O = opcoesPainel(mpKind), per = O.find(o => o.id === mpId), p = per && pontosPeriodo(per.datas).L.find(x => x.nome === normE(mpQuem())); if (!p) return;
+  const L = p.dg.filter(x => x.d === d).map(x => [x.eu || x.t, x.v]).concat((p.det || []).filter(x => x.d === d).map(x => [x.t, -x.v])), v = mpPt;
+  janela('De onde vêm os pontos de ' + br(d), '<div class="tw"><table class="lt ptDet"><thead><tr><th>De onde vem</th><th class="n">Pontos</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x[0]) + '</td><td class="n"><b>' + v(x[1]) + '</b></td></tr>').join('') + '<tr class="tot"><td>TOTAL</td><td class="n">' + v(L.reduce((a, x) => a + x[1], 0)) + '</td></tr></tbody></table></div>');
+}
+$('v-meuspontos').addEventListener('click', e => { const k = e.target.closest('[data-mpk]'), b = e.target.closest('[data-ver]'); if (k) { mpKind = k.dataset.mpk; mpId = null; desenhar(); } else if (b) mpDetalhe(b.dataset.ver); });
+$('v-meuspontos').addEventListener('change', e => { if (e.target.id === 'mpSel') { mpId = e.target.value; desenhar(); } else if (e.target.id === 'mpQuem') { mpVer = e.target.value; desenhar(); } });
 /* ---------- colaboradores ---------- */
 let colKind = 'mes', colId = null, colPessoa = '*';
 function colDados(datas) {

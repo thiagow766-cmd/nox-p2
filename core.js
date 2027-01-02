@@ -833,6 +833,21 @@ function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo =
 function turnoJaFechado(t) { return (M.hist || []).some(h => h.turno === br(t)); }
 function diaSeguinte(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
 /** A pergunta fica aberta até alguém responder: Esc não fecha, e depois do F5 (ou da senha) ela volta (F-429, 26/12). A resposta não se desfaz com Ctrl+Z (F-431). */
+/** Turno parado de outro dia num PC que abriu e ainda não ouviu a nuvem (F-541): há quantos dias ele é. 0 = nada a avisar. */
+function turnoAntigo() {
+  if (!S || !S.turno || typeof nuvemAtiva !== 'function' || !nuvemAtiva() || SEG.travado || !SEG.user || NUV.ult) return 0;
+  const n = diasEntre(S.turno, isoHoje()); return n >= 2 && (S.recs.length || (S.fora || []).length) ? n : 0;
+}
+const turnoAntigoTxt = n => 'Este turno é de <b>' + br(S.turno) + '</b>, há <b>' + n + ' dias</b>, e este PC ainda não recebeu nada da nuvem desde que abriu. A equipe pode estar em outro turno.';
+let tuVisto = '', tuDesde = 0;
+/** A faixa espera 10 s: com internet, a nuvem responde antes e ela nem aparece. Não trava nada e some sozinha quando a nuvem responde. */
+function turnoAntigoFaixa() {
+  const f = $('tuAntigo'), n = turnoAntigo(); if (!f) return; if (!n) { tuDesde = 0; if (!f.hidden) { f.hidden = true; f.innerHTML = ''; } return; }
+  tuDesde = tuDesde || Date.now(); if (!f.hidden || tuVisto === S.turno || Date.now() - tuDesde < 10000 || (typeof emModoTV === 'function' && emModoTV())) return;
+  f.innerHTML = '<span>' + turnoAntigoTxt(n) + ' Espere a internet antes de contar ou fazer Novo dia.</span><button class="bt" id="tuOk">Entendi</button>'; f.hidden = false;
+}
+setInterval(turnoAntigoFaixa, 2000);
+document.addEventListener('click', e => { if (e.target && e.target.id === 'tuOk') { tuVisto = S.turno; $('tuAntigo').hidden = true; if (typeof focarTela === 'function') focarTela(); } });
 function perguntarTurno() {
   if (S.turnoPerg !== S.turno || !turnoJaFechado(S.turno)) { if (S.turnoPerg) { delete S.turnoPerg; mudou(); } return; }
   const atual = S.turno; let novo = diaSeguinte(atual); for (let k = 0; k < 7 && turnoJaFechado(novo); k++) novo = diaSeguinte(novo);

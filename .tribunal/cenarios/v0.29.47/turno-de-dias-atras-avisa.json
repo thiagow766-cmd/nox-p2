@@ -1,0 +1,151 @@
+{
+ "nome": "PC que abre sem internet com um turno de 6 dias atrás avisa antes do Novo dia",
+ "objetivo": "F-541: a faixa aparece 10 s depois de abrir, não trava, o Novo dia repete o aviso, e some quando a nuvem responde. Com internet ela não aparece",
+ "inicio": "2027-01-05T20:00:00-03:00",
+ "equipe": [
+  "ODAIR",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "atual"
+  },
+  "exp": {
+   "versao": "atual"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar"
+  },
+  {
+   "faz": "passar",
+   "horas": 144
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 11
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<80&&$('tuAntigo').hidden;i++)await new Promise(r=>setTimeout(r,250));const t=$('tuAntigo').textContent;if(!/05\\/01\\/2027/.test(t)||!/6 dias/.test(t))throw new Error('VEIO: '+t);return true})()",
+   "nota": "a faixa apareceu"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "faixa"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "#novodia"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(/6 dias/.test($('mbox').textContent)||$('mbox').textContent.slice(0,200));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o Novo dia repete o aviso"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "novo-dia"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<60&&!$('tuAntigo').hidden;i++)await new Promise(r=>setTimeout(r,250));if(!$('tuAntigo').hidden||S.turno!=='2027-01-11')throw new Error('VEIO: '+$('tuAntigo').textContent+' '+S.turno);return true})()",
+   "nota": "a nuvem respondeu: a faixa some e o turno é o da equipe"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

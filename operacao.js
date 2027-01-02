@@ -281,7 +281,12 @@ function editarFora(id) {
       if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
       const o = { id: a0 ? a0.id : Date.now() * 10 + Math.floor(Math.random() * 10), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
-      S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
+      const tela = {}; ['fLj', 'fPr', 'fCd', 'fUc', 'fCx', 'fUn'].forEach(k => { tela[k] = $(k).value; });
+      const grava = () => { S.fora = (S.fora || []).filter(x => x !== a0 && x.id !== o.id).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); };
+      // dono, 01/01/2027 (F-529): o produto que a loja já tem contaria duas vezes. Pergunta, sem travar: pode ser mais do mesmo, pedido por fora
+      const igual = x => o.cod ? s_(x.cod) === s_(o.cod) : normE(x.prod) === normE(o.prod), doPed = itens(true).find(i => igual(i) && i.todas[loja]), outro = (S.fora || []).find(x => x !== a0 && x.id !== o.id && String(x.loja) === loja && igual(x));
+      if ((doPed || outro) && !(a0 && String(a0.loja) === loja && igual(a0))) { janela(prod + ' já está na loja ' + loja, '<p>' + (doPed ? 'Ele veio no pedido de hoje' + (doPed.lojas[loja] ? '' : ' e foi tirado desta loja') : 'Ele já foi lançado como item fora da pré') + '. Lançar de novo conta como <b>mais um item</b>, nas folhas e nos pontos.</p>', [['Lançar mais um', 'dng', grava], ['Cancelar', '', () => { editarFora(id); Object.keys(tela).forEach(k => { $(k).value = tela[k]; }); setTimeout(() => { $('fPr').focus(); $('fPr').select(); }, 60); return false; }]], 1); return false; }   // cancelou: volta à janela com o que foi digitado
+      grava(); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
   // o que a pessoa digitou por último; o outro campo é calculado. Item já lançado: vale o que foi guardado ou, nos antigos, as unidades quando não são caixas × un/cx (F-351, 26/12)
@@ -478,7 +483,7 @@ TELAS.peso = function () {
   if (!tot) { $('v-peso').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto de Peso hoje (ou ainda não classificado).' : undefined); return; }
   h += kpis([[ok + ' de ' + tot, 'linhas pesadas'], [tot - ok, 'faltam pesar', tot - ok > 0], [neg, 'líquido negativo', neg > 0], [fora, 'fora de 10% da média' + (aceitos ? ' · ' + aceitos + ' aceito(s)' : ''), fora > 0]].concat(longe ? [[longe, 'longe do pedido', true]] : [], [
     [(() => { const RT = resumoTaraTurno(), ls = Object.keys(RT); return ls.filter(l => RT[l].a || RT[l].m).length + ' de ' + ls.length; })(), 'lojas com tara por média'], [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (lotePesado(x) ? x.N : 0), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]));
-  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso) ou longe do pedido (menos da metade ou mais de uma vez e meia do que a loja pediu)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>B</b> pesado na balança do CD · clique na tara para marcar os pallets.</p>';
+  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso) ou longe do pedido (menos da metade ou mais de uma vez e meia do que a loja pediu)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>B</b> pesado na balança do CD · clique na tara para marcar os pallets. Pelo teclado, no peso bruto ou na tara: <b>A</b> soma um pallet azul, <b>M</b> um marrom.</p>';
   try { sessionStorage.setItem('noxp2-pesoLoja', pesoLoja); } catch (e) {}   // F-107: o F5 mantém a loja
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
     // F-103: a linha em uso não some no meio do Tab
@@ -544,6 +549,27 @@ $('v-peso').addEventListener('keydown', e => {   // tecla B no peso: liga ou des
   const erro = pesoErro(t); if (erro) { t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); return; }
   t.blur(); caixaBranca(k);
 }, true);
+/* Teclas A e M no peso bruto ou na Tara palete: somam um pallet azul ou marrom, pela média, sem abrir a janela (dono, 01/01/2027, F-523: eram 22 teclas por lote). */
+let palTecla = '';   // lote em que o último pallet entrou pela tecla: ali o Enter desce para o próximo lote, em vez de abrir a janela
+$('v-peso').addEventListener('keydown', e => {
+  const t = e.target, col = t.dataset && t.dataset.col, k = t.dataset && t.dataset.pk; if (!k || (col !== 'H' && col !== 'M') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (col === 'M' && e.key === 'Enter' && palTecla === k) { e.preventDefault(); e.stopPropagation(); palTecla = ''; const L = [...document.querySelectorAll('#v-peso [data-col="H"]:not([disabled]),#v-peso [data-col="N"]')], tr = t.closest('tr'), n = L.find(c => tr.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING && !tr.contains(c)); if (n) { n.focus(); try { n.select(); } catch (er) {} } return; }
+  if (!/^[am]$/i.test(e.key) || e.repeat) return; e.preventDefault(); e.stopPropagation();
+  if (col === 'H') { const erro = pesoErro(t); if (erro) { t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); return; } }
+  somarPallet(k, e.key.toLowerCase(), col, t);
+}, true);
+$('v-peso').addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.pk; if (k && k === palTecla) setTimeout(() => { const a = document.activeElement; if (!a || !a.dataset || a.dataset.pk !== palTecla) palTecla = ''; }, 0); });
+function somarPallet(k, o, col, t) {
+  const x = linhasPeso().flatMap(g => g.linhas).find(y => y.k === k); if (!x) return; if (x.sem) { aviso('Este lote é só líquido: não desconta pallet.', 'bad'); return; }
+  const d0 = S.peso[k] || {}, nome = o === 'a' ? 'azul' : 'marrom';
+  if (!(d0.pal && d0.pal.length) && !vaz(d0.M) && n_(d0.M) > 0) { aviso('Este lote já tem ' + nf(n_(d0.M), 1) + ' kg de tara sem marca. Aperte Enter na Tara palete e escolha a origem.', 'bad'); return; }
+  if (col === 'H') t.blur();   // grava primeiro o peso que estava sendo digitado
+  const d = S.peso[k] = S.peso[k] || {};
+  d.pal = (d.pal || []).concat({ o, kg: mediasPal()[o] }); d.M = somaPal(d.pal); delete d.ok; delete d.okPed;
+  pesoManter = k; mudou(); desenhar(); const n = d.pal.filter(p => p.o === o).length, alto = !vaz(d.H) && n_(d.M) > n_(d.H);
+  aviso(alto ? 'A tara do palete está maior que o peso bruto — confira.' : 'Loja ' + x.loja + ' · ' + x.prod + ': ' + n + (n > 1 ? ' pallets ' + (o === 'a' ? 'azuis' : 'marrons') : ' pallet ' + nome) + ', tara ' + nf(n_(d.M), 1) + ' kg. Ctrl+Z desfaz.', alto ? 'bad' : undefined);
+  palTecla = k; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.focus(); try { c.select(); } catch (er) {} } palTecla = k; UNDO.segue = true; }, 0);
+}
 $('v-peso').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.pk || e.ctrlKey || e.altKey || e.metaKey) return; const erro = pesoErro(t); if (!erro) return;
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); t.value = t.defaultValue; t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
@@ -588,7 +614,7 @@ $('v-peso').addEventListener('change', e => {
 /** Célula da Tara palete: total e a marca de cada pallet; clique abre os pallets. */
 function palCel(x) {
   if (x.sem) return '<span class="hint">—</span>';
-  const a = ' data-pal="' + esc(x.k) + '" data-pk="' + esc(x.k) + '" data-col="M" title="Marcar os pallets: tara do conferente, média azul/marrom ou pesado na balança do CD"';
+  const a = ' data-pal="' + esc(x.k) + '" data-pk="' + esc(x.k) + '" data-col="M" title="Marcar os pallets: tara do conferente, média azul/marrom ou pesado na balança do CD. Tecla A soma um azul, M um marrom"';
   if (x.pal) return '<button type="button" class="palbt"' + a + '><b>' + nf(n_(x.M), 1) + '</b><small>' + esc(palMarcas(x.pal)) + '</small></button>';
   if (!vaz(x.M)) return '<button type="button" class="palbt sm"' + a + '><b>' + nf(n_(x.M), 1) + '</b><small>sem marca</small></button>';
   return '<button type="button" class="palbt vz"' + a + '>+ tara</button>';
